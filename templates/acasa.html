@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}SalonApp - Acasă{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <div style="font-size: 70px; margin-bottom: 20px;">💅</div>
+    <h2 style="font-size: 32px;">{{ _('Welcome to SalonApp') }}</h2>
+    <p style="color: #999; margin-bottom: 10px; font-size: 16px;">
+        Programează-te rapid și ușor la salonul tău preferat!
+    </p>
+    <p style="color: #bbb; margin-bottom: 30px; font-size: 14px;">
+        Book your appointment quickly and easily!
+    </p>
+    <a href="/programare" class="btn">💆 {{ _('Make an appointment') }}</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px;">
+    <div class="card" style="text-align: center; padding: 25px;">
+        <div style="font-size: 40px; margin-bottom: 10px;">⚡</div>
+        <h3 style="color: #e91e8c; margin-bottom: 8px;">Rapid</h3>
+        <p style="color: #999; font-size: 13px;">Programare în mai puțin de 1 minut</p>
+    </div>
+    <div class="card" style="text-align: center; padding: 25px;">
+        <div style="font-size: 40px; margin-bottom: 10px;">📅</div>
+        <h3 style="color: #e91e8c; margin-bottom: 8px;">Organizat</h3>
+        <p style="color: #999; font-size: 13px;">Toate programările într-un singur loc</p>
+    </div>
+    <div class="card" style="text-align: center; padding: 25px;">
+        <div style="font-size: 40px; margin-bottom: 10px;">🌍</div>
+        <h3 style="color: #e91e8c; margin-bottom: 8px;">Bilingv</h3>
+        <p style="color: #999; font-size: 13px;">Disponibil în română și engleză</p>
+    </div>
+</div>
+{% endblock %}

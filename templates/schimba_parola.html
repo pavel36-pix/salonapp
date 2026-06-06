@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}SalonApp - Schimbă Parola{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div style="font-size: 50px; margin-bottom: 10px;">🔑</div>
+        <h2>Schimbă Parola</h2>
+        <p style="color: #999; font-size: 14px;">Actualizează parola contului tău</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash" style="{% if '✅' in message %}background: #e8f5e9; color: #2e7d32;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="/schimba-parola" method="POST">
+        <label>Parola veche</label>
+        <input type="password" name="parola_veche" placeholder="Introdu parola veche" required>
+
+        <label>Parola nouă</label>
+        <input type="password" name="parola_noua" placeholder="Introdu parola nouă" required>
+
+        <label>Confirmă parola nouă</label>
+        <input type="password" name="parola_confirmare" placeholder="Repetă parola nouă" required>
+
+        <button type="submit" class="btn" style="width: 100%; text-align: center;">
+            Schimbă Parola 🔑
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/admin" style="color: #e91e8c; font-size: 14px;">← Înapoi la Admin</a>
+    </div>
+</div>
+{% endblock %}

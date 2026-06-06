@@ -1,0 +1,126 @@
+# English translations
+msgid ""
+msgstr ""
+"Project-Id-Version: SalonApp 1.0\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Welcome to SalonApp"
+msgstr "Welcome to SalonApp"
+
+msgid "Make an appointment"
+msgstr "Make an appointment"
+
+msgid "Full name"
+msgstr "Full name"
+
+msgid "Phone number"
+msgstr "Phone number"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Hour"
+msgstr "Hour"
+
+msgid "Submit"
+msgstr "Submit"
+
+msgid "Appointment confirmed!"
+msgstr "Appointment confirmed!"
+
+msgid "Thank you! We will wait for you."
+msgstr "Thank you! We will wait for you."
+
+msgid "Back home"
+msgstr "Back home"
+
+msgid "All appointments"
+msgstr "All appointments"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Haircut"
+msgstr "Haircut"
+
+msgid "Hair coloring"
+msgstr "Hair coloring"
+
+msgid "Hair highlights"
+msgstr "Hair highlights"
+
+msgid "Hair treatment"
+msgstr "Hair treatment"
+
+msgid "Blowdry"
+msgstr "Blowdry"
+
+msgid "Hair perm"
+msgstr "Hair perm"
+
+msgid "Manicure"
+msgstr "Manicure"
+
+msgid "Pedicure"
+msgstr "Pedicure"
+
+msgid "Gel nails"
+msgstr "Gel nails"
+
+msgid "Acrylic nails"
+msgstr "Acrylic nails"
+
+msgid "Nail removal"
+msgstr "Nail removal"
+
+msgid "Nail art"
+msgstr "Nail art"
+
+msgid "Eyebrow threading"
+msgstr "Eyebrow threading"
+
+msgid "Eyebrow tinting"
+msgstr "Eyebrow tinting"
+
+msgid "Eyelash extensions"
+msgstr "Eyelash extensions"
+
+msgid "Eyelash lift"
+msgstr "Eyelash lift"
+
+msgid "Facial"
+msgstr "Facial"
+
+msgid "Massage"
+msgstr "Massage"
+
+msgid "Full body waxing"
+msgstr "Full body waxing"
+
+msgid "Legs waxing"
+msgstr "Legs waxing"
+
+msgid "Underarms waxing"
+msgstr "Underarms waxing"
+
+msgid "Choose a service"
+msgstr "Choose a service"
+
+msgid "Hairdresser"
+msgstr "Hairdresser"
+
+msgid "Nails"
+msgstr "Nails"
+
+msgid "Eyebrows & Lashes"
+msgstr "Eyebrows & Lashes"
+
+msgid "Spa & Body"
+msgstr "Spa & Body"

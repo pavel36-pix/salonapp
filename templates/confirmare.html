@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}SalonApp - Confirmare{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <div style="font-size: 70px; margin-bottom: 20px;">✅</div>
+    <h2>{{ _('Appointment confirmed!') }}</h2>
+    <p style="color: #999; margin-bottom: 30px; font-size: 16px;">
+        {{ _('Thank you! We will wait for you.') }}
+    </p>
+    <a href="/" class="btn">🏠 {{ _('Back home') }}</a>
+</div>
+{% endblock %}

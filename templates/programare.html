@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}SalonApp - Programare{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📅 {{ _('Make an appointment') }}</h2>
+    <form action="/salveaza" method="POST">
+
+        <label>{{ _('Full name') }}</label>
+        <input type="text" name="nume" required>
+
+        <label>{{ _('Phone number') }}</label>
+        <input type="tel" name="telefon" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="optional">
+
+        <label>{{ _('Service') }}</label>
+        <select name="serviciu" required>
+            <option value="">{{ _('Choose a service') }}</option>
+
+            <optgroup label="{{ _('Hairdresser') }}">
+                <option value="Haircut">{{ _('Haircut') }}</option>
+                <option value="Hair coloring">{{ _('Hair coloring') }}</option>
+                <option value="Hair highlights">{{ _('Hair highlights') }}</option>
+                <option value="Hair treatment">{{ _('Hair treatment') }}</option>
+                <option value="Blowdry">{{ _('Blowdry') }}</option>
+                <option value="Hair perm">{{ _('Hair perm') }}</option>
+            </optgroup>
+
+            <optgroup label="{{ _('Nails') }}">
+                <option value="Manicure">{{ _('Manicure') }}</option>
+                <option value="Pedicure">{{ _('Pedicure') }}</option>
+                <option value="Gel nails">{{ _('Gel nails') }}</option>
+                <option value="Acrylic nails">{{ _('Acrylic nails') }}</option>
+                <option value="Nail removal">{{ _('Nail removal') }}</option>
+                <option value="Nail art">{{ _('Nail art') }}</option>
+            </optgroup>
+
+            <optgroup label="{{ _('Eyebrows & Lashes') }}">
+                <option value="Eyebrow threading">{{ _('Eyebrow threading') }}</option>
+                <option value="Eyebrow tinting">{{ _('Eyebrow tinting') }}</option>
+                <option value="Eyelash extensions">{{ _('Eyelash extensions') }}</option>
+                <option value="Eyelash lift">{{ _('Eyelash lift') }}</option>
+            </optgroup>
+
+            <optgroup label="{{ _('Spa & Body') }}">
+                <option value="Facial">{{ _('Facial') }}</option>
+                <option value="Massage">{{ _('Massage') }}</option>
+                <option value="Full body waxing">{{ _('Full body waxing') }}</option>
+                <option value="Legs waxing">{{ _('Legs waxing') }}</option>
+                <option value="Underarms waxing">{{ _('Underarms waxing') }}</option>
+            </optgroup>
+        </select>
+
+        <label>{{ _('Date') }}</label>
+        <input type="date" name="data" id="data" required>
+
+        <label>{{ _('Hour') }}</label>
+        <select name="ora" id="ora" required>
+            <option value="">-- Alege mai întâi data --</option>
+        </select>
+
+        <button type="submit" class="btn">✅ {{ _('Submit') }}</button>
+    </form>
+</div>
+
+<script>
+    const dataInput = document.getElementById('data');
+    const oraSelect = document.getElementById('ora');
+
+    const toateOrele = [
+        '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+        '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+        '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00'
+    ];
+
+    dataInput.addEventListener('change', function() {
+        const dataAleasa = this.value;
+        oraSelect.innerHTML = '<option value="">Se încarcă...</option>';
+
+        fetch(`/ore-ocupate?data=${dataAleasa}`)
+            .then(response => response.json())
+            .then(data => {
+                oraSelect.innerHTML = '';
+                const oreOcupate = data.ore;
+
+                toateOrele.forEach(ora => {
+                    const option = document.createElement('option');
+                    option.value = ora;
+                    option.textContent = ora;
+
+                    if (oreOcupate.includes(ora)) {
+                        option.disabled = true;
+                        option.textContent = ora + ' ❌ Ocupat';
+                        option.style.color = '#ccc';
+                    }
+
+                    oraSelect.appendChild(option);
+                });
+            });
+    });
+
+    // Seteaza data minima la azi
+    const azi = new Date().toISOString().split('T')[0];
+    dataInput.min = azi;
+</script>
+{% endblock %}

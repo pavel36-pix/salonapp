@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}SalonApp - Admin{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div>
+            <h2 style="margin-bottom: 5px;">🗓️ {{ _('All appointments') }}</h2>
+            <p style="color: #999; font-size: 14px;">{{ programari|length }} programări total</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="/export-excel" class="btn" style="background: linear-gradient(90deg, #2e7d32, #4caf50);">📊 Export Excel</a>
+            <a href="/schimba-parola" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);">🔑 Schimbă Parola</a>
+            <a href="/logout" class="btn btn-gray">Logout →</a>
+        </div>
+    </div>
+
+    <!-- Calendar vizual -->
+    <div id="calendar" style="margin-bottom: 40px;"></div>
+
+    <!-- Tabel programari -->
+    {% if programari %}
+    <div style="overflow-x: auto;">
+        <table style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: linear-gradient(90deg, #fce4ec, #fff0f6);">
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">#</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">{{ _('Name') }}</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">{{ _('Phone number') }}</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">{{ _('Service') }}</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">{{ _('Date') }}</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">{{ _('Hour') }}</th>
+                    <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in programari %}
+                <tr style="border-bottom: 1px solid #f9f0f4;">
+                    <td style="padding: 15px; font-size: 14px; color: #999;">{{ p.id }}</td>
+                    <td style="padding: 15px; font-size: 14px; font-weight: 600;">{{ p.nume }}</td>
+                    <td style="padding: 15px; font-size: 14px;">{{ p.telefon }}</td>
+                    <td style="padding: 15px; font-size: 14px;">
+                        <span style="background: #fce4ec; color: #e91e8c; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                            {{ p.serviciu }}
+                        </span>
+                    </td>
+                    <td style="padding: 15px; font-size: 14px;">{{ p.data }}</td>
+                    <td style="padding: 15px; font-size: 14px;">{{ p.ora }}</td>
+                    <td style="padding: 15px;">
+                        <a href="/sterge/{{ p.id }}"
+                           onclick="return confirm('Ești sigură că vrei să ștergi această programare?')"
+                           style="background: #ffe0e0; color: #e53935; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                            🗑️ Șterge
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <div style="font-size: 50px; margin-bottom: 15px;">📭</div>
+        <p style="color: #999;">Nu există programări încă.</p>
+    </div>
+    {% endif %}
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const calendarEl = document.getElementById('calendar');
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'ro',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: [
+                {% for p in programari %}
+                {
+                    title: '{{ p.nume }} - {{ p.serviciu }}',
+                    start: '{{ p.data }}T{{ p.ora }}',
+                    backgroundColor: '#e91e8c',
+                    borderColor: '#c2185b',
+                },
+                {% endfor %}
+            ],
+            eventClick: function(info) {
+                alert('Programare: ' + info.event.title);
+            }
+        });
+        calendar.render();
+    });
+</script>
+{% endblock %}
