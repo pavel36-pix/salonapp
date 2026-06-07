@@ -3,9 +3,6 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_babel import Babel, _
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 import io
@@ -28,10 +25,18 @@ def get_locale():
 
 babel.init_app(app, locale_selector=get_locale)
 
+class Salon(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nume = db.Column(db.String(100), nullable=False)
+    slug = db.Column(db.String(50), unique=True, nullable=False)
+    password = db.Column(db.String(200), nullable=False)
+    programari = db.relationship('Programare', backref='salon', lazy=True)
+
 class Admin(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
+    salon_id = db.Column(db.Integer, db.ForeignKey('salon.id'), nullable=True)
 
 class Programare(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -40,120 +45,87 @@ class Programare(db.Model):
     serviciu = db.Column(db.String(100), nullable=False)
     data = db.Column(db.String(50), nullable=False)
     ora = db.Column(db.String(10), nullable=False)
+    salon_id = db.Column(db.Integer, db.ForeignKey('salon.id'), nullable=False)
 
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(Admin, int(user_id))
 
-def trimite_email(destinatar, nume, serviciu, data, ora):
-    try:
-        EMAIL = 'app_adina26@outlook.com'
-        PAROLA = 'olivia1320!'
-
-        msg = MIMEMultipart()
-        msg['From'] = EMAIL
-        msg['To'] = destinatar
-        msg['Subject'] = 'Confirmare programare SalonApp'
-
-        body = f'''Bună {nume}!
-
-Programarea ta a fost confirmată:
-- Serviciu: {serviciu}
-- Data: {data}
-- Ora: {ora}
-
-Te așteptăm!
-Echipa SalonApp'''
-
-        msg.attach(MIMEText(body, 'plain'))
-
-        server = smtplib.SMTP('smtp-mail.outlook.com', 587)
-        server.ehlo()
-        server.starttls()
-        server.ehlo()
-        server.login(EMAIL, PAROLA)
-        server.sendmail(EMAIL, destinatar, msg.as_string())
-        server.quit()
-        print('Email trimis cu succes!')
-    except Exception as e:
-        print(f'Eroare email: {e}')
-
 @app.route('/')
 def acasa():
     return render_template('acasa.html')
 
-@app.route('/programare')
-def programare():
-    return render_template('programare.html')
+@app.route('/salon/<slug>')
+def salon_programare(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
+    return render_template('programare.html', salon=salon)
 
-@app.route('/ore-ocupate')
-def ore_ocupate():
+@app.route('/salon/<slug>/ore-ocupate')
+def ore_ocupate(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
     data = request.args.get('data')
     if not data:
         return jsonify({'ore': []})
-    programari = Programare.query.filter_by(data=data).all()
+    programari = Programare.query.filter_by(salon_id=salon.id, data=data).all()
     ore = [p.ora for p in programari]
     return jsonify({'ore': ore})
 
-@app.route('/salveaza', methods=['POST'])
-def salveaza():
-    nume = request.form['nume']
-    telefon = request.form['telefon']
-    serviciu = request.form['serviciu']
-    data = request.form['data']
-    ora = request.form['ora']
-    email_client = request.form.get('email', '')
-
+@app.route('/salon/<slug>/salveaza', methods=['POST'])
+def salveaza(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
     programare_noua = Programare(
-        nume=nume,
-        telefon=telefon,
-        serviciu=serviciu,
-        data=data,
-        ora=ora
+        nume=request.form['nume'],
+        telefon=request.form['telefon'],
+        serviciu=request.form['serviciu'],
+        data=request.form['data'],
+        ora=request.form['ora'],
+        salon_id=salon.id
     )
     db.session.add(programare_noua)
     db.session.commit()
+    return redirect(url_for('confirmare', slug=slug))
 
-    if email_client:
-        trimite_email(email_client, nume, serviciu, data, ora)
+@app.route('/salon/<slug>/confirmare')
+def confirmare(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
+    return render_template('confirmare.html', salon=salon)
 
-    return redirect(url_for('confirmare'))
-
-@app.route('/confirmare')
-def confirmare():
-    return render_template('confirmare.html')
-
-@app.route('/login', methods=['GET', 'POST'])
-def login():
+@app.route('/salon/<slug>/login', methods=['GET', 'POST'])
+def salon_login(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
-        admin = Admin.query.filter_by(username=username).first()
+        admin = Admin.query.filter_by(username=username, salon_id=salon.id).first()
         if admin and check_password_hash(admin.password, password):
             login_user(admin)
-            return redirect(url_for('admin'))
+            return redirect(url_for('salon_admin', slug=slug))
         flash('Username sau parolă greșită!')
-    return render_template('login.html')
+    return render_template('login.html', salon=salon)
 
-@app.route('/logout')
+@app.route('/salon/<slug>/admin')
 @login_required
-def logout():
-    logout_user()
-    return redirect(url_for('acasa'))
+def salon_admin(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
+    if current_user.salon_id != salon.id:
+        return redirect(url_for('salon_login', slug=slug))
+    programari = Programare.query.filter_by(salon_id=salon.id).order_by(Programare.data).all()
+    return render_template('admin.html', programari=programari, salon=salon)
 
-@app.route('/sterge/<int:id>')
+@app.route('/salon/<slug>/sterge/<int:id>')
 @login_required
-def sterge(id):
+def sterge(slug, id):
     programare = db.session.get(Programare, id)
     if programare:
         db.session.delete(programare)
         db.session.commit()
-    return redirect(url_for('admin'))
+    return redirect(url_for('salon_admin', slug=slug))
 
-@app.route('/export-excel')
+@app.route('/salon/<slug>/export-excel')
 @login_required
-def export_excel():
-    programari = Programare.query.order_by(Programare.data).all()
+def export_excel(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
+    programari = Programare.query.filter_by(salon_id=salon.id).order_by(Programare.data).all()
 
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -189,12 +161,13 @@ def export_excel():
         output,
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         as_attachment=True,
-        download_name='programari_salon.xlsx'
+        download_name=f'programari_{slug}.xlsx'
     )
 
-@app.route('/schimba-parola', methods=['GET', 'POST'])
+@app.route('/salon/<slug>/schimba-parola', methods=['GET', 'POST'])
 @login_required
-def schimba_parola():
+def schimba_parola(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
     if request.method == 'POST':
         parola_veche = request.form['parola_veche']
         parola_noua = request.form['parola_noua']
@@ -210,24 +183,89 @@ def schimba_parola():
             current_user.password = generate_password_hash(parola_noua)
             db.session.commit()
             flash('Parola a fost schimbată cu succes! ✅')
+    return render_template('schimba_parola.html', salon=salon)
 
-    return render_template('schimba_parola.html')
+@app.route('/superadmin/login', methods=['GET', 'POST'])
+def superadmin_login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        admin = Admin.query.filter_by(username=username, salon_id=None).first()
+        if admin and check_password_hash(admin.password, password):
+            login_user(admin)
+            return redirect(url_for('superadmin'))
+        flash('Username sau parolă greșită!')
+    return render_template('superadmin_login.html')
 
-@app.route('/admin')
+@app.route('/superadmin')
 @login_required
-def admin():
-    toate_programarile = Programare.query.order_by(Programare.data).all()
-    return render_template('admin.html', programari=toate_programarile)
+def superadmin():
+    if current_user.salon_id is not None:
+        return redirect(url_for('acasa'))
+    saloane = Salon.query.all()
+    return render_template('superadmin.html', saloane=saloane)
+
+@app.route('/superadmin/adauga-salon', methods=['POST'])
+@login_required
+def adauga_salon():
+    if current_user.salon_id is not None:
+        return redirect(url_for('acasa'))
+
+    nume = request.form['nume']
+    slug = request.form['slug']
+    username = request.form['username']
+    password = request.form['password']
+
+    salon_nou = Salon(
+        nume=nume,
+        slug=slug,
+        password=generate_password_hash(password)
+    )
+    db.session.add(salon_nou)
+    db.session.flush()
+
+    admin_nou = Admin(
+        username=username,
+        password=generate_password_hash(password),
+        salon_id=salon_nou.id
+    )
+    db.session.add(admin_nou)
+    db.session.commit()
+
+    flash(f'Salonul {nume} a fost adăugat cu succes! ✅')
+    return redirect(url_for('superadmin'))
+
+@app.route('/superadmin/sterge-salon/<int:id>')
+@login_required
+def sterge_salon(id):
+    if current_user.salon_id is not None:
+        return redirect(url_for('acasa'))
+    salon = db.session.get(Salon, id)
+    if salon:
+        Programare.query.filter_by(salon_id=id).delete()
+        Admin.query.filter_by(salon_id=id).delete()
+        db.session.delete(salon)
+        db.session.commit()
+        flash('Salonul a fost șters! ✅')
+    return redirect(url_for('superadmin'))
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('acasa'))
 
 with app.app_context():
     db.create_all()
-    if not Admin.query.filter_by(username='admin').first():
-        admin_user = Admin(
-            username='admin',
-            password=generate_password_hash('salon1234')
+    if not Admin.query.filter_by(username='superadmin').first():
+        superadmin_user = Admin(
+            username='superadmin',
+            password=generate_password_hash('super1234'),
+            salon_id=None
         )
-        db.session.add(admin_user)
+        db.session.add(superadmin_user)
         db.session.commit()
+        print("Superadmin creat: user=superadmin, parola=super1234")
 
 if __name__ == '__main__':
     app.run(debug=True)

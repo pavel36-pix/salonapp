@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 
-{% block title %}SalonApp - Schimbă Parola{% endblock %}
+{% block title %}{{ salon.nume }} - Schimbă Parola{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width: 420px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 30px;">
         <div style="font-size: 50px; margin-bottom: 10px;">🔑</div>
         <h2>Schimbă Parola</h2>
-        <p style="color: #999; font-size: 14px;">Actualizează parola contului tău</p>
+        <p style="color: #999; font-size: 14px;">{{ salon.nume }}</p>
     </div>
 
     {% with messages = get_flashed_messages() %}
@@ -20,7 +20,7 @@
         {% endif %}
     {% endwith %}
 
-    <form action="/schimba-parola" method="POST">
+    <form action="/salon/{{ salon.slug }}/schimba-parola" method="POST">
         <label>Parola veche</label>
         <input type="password" name="parola_veche" placeholder="Introdu parola veche" required>
 
@@ -36,7 +36,7 @@
     </form>
 
     <div style="text-align: center; margin-top: 20px;">
-        <a href="/admin" style="color: #e91e8c; font-size: 14px;">← Înapoi la Admin</a>
+        <a href="/salon/{{ salon.slug }}/admin" style="color: #e91e8c; font-size: 14px;">← Înapoi la Admin</a>
     </div>
 </div>
 {% endblock %}

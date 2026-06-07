@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Super Admin - Panou Principal{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div>
+            <h2 style="margin-bottom: 5px;">👑 Super Admin</h2>
+            <p style="color: #999; font-size: 14px;">{{ saloane|length }} saloane active</p>
+        </div>
+        <a href="/logout" class="btn btn-gray">Logout →</a>
+    </div>
+
+    <!-- Adauga salon nou -->
+    <div style="background: #fff5f7; border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+        <h3 style="color: #e91e8c; margin-bottom: 20px;">➕ Adaugă Salon Nou</h3>
+        <form action="/superadmin/adauga-salon" method="POST">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label>Nume Salon</label>
+                    <input type="text" name="nume" placeholder="ex: Glamour Salon" required>
+                </div>
+                <div>
+                    <label>Slug (URL)</label>
+                    <input type="text" name="slug" placeholder="ex: glamour" required>
+                </div>
+                <div>
+                    <label>Username Admin</label>
+                    <input type="text" name="username" placeholder="ex: admin_glamour" required>
+                </div>
+                <div>
+                    <label>Parolă Admin</label>
+                    <input type="password" name="password" placeholder="minim 6 caractere" required>
+                </div>
+            </div>
+            <button type="submit" class="btn" style="margin-top: 10px;">➕ Adaugă Salon</button>
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash" style="{% if '✅' in message %}background: #e8f5e9; color: #2e7d32;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Lista saloane -->
+    {% if saloane %}
+    <h3 style="color: #e91e8c; margin-bottom: 20px;">💅 Saloane Active</h3>
+    <table style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: linear-gradient(90deg, #fce4ec, #fff0f6);">
+                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Nume</th>
+                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Slug</th>
+                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Link</th>
+                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in saloane %}
+            <tr style="border-bottom: 1px solid #f9f0f4;">
+                <td style="padding: 15px; font-size: 14px; font-weight: 600;">{{ s.nume }}</td>
+                <td style="padding: 15px; font-size: 14px;">{{ s.slug }}</td>
+                <td style="padding: 15px; font-size: 14px;">
+                    <a href="/salon/{{ s.slug }}" target="_blank" style="color: #e91e8c;">
+                        /salon/{{ s.slug }}
+                    </a>
+                </td>
+                <td style="padding: 15px;">
+                    <a href="/superadmin/sterge-salon/{{ s.id }}"
+                       onclick="return confirm('Ești sigură că vrei să ștergi acest salon?')"
+                       style="background: #ffe0e0; color: #e53935; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                        🗑️ Șterge
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <div style="font-size: 50px; margin-bottom: 15px;">💅</div>
+        <p style="color: #999;">Nu există saloane încă. Adaugă primul salon!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

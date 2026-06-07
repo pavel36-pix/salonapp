@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 
-{% block title %}SalonApp - Admin{% endblock %}
+{% block title %}{{ salon.nume }} - Admin{% endblock %}
 
 {% block content %}
 <div class="card" style="margin-bottom: 30px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <div>
-            <h2 style="margin-bottom: 5px;">🗓️ {{ _('All appointments') }}</h2>
+            <h2 style="margin-bottom: 5px;">🗓️ {{ salon.nume }} - {{ _('All appointments') }}</h2>
             <p style="color: #999; font-size: 14px;">{{ programari|length }} programări total</p>
         </div>
         <div style="display: flex; gap: 10px;">
-            <a href="/export-excel" class="btn" style="background: linear-gradient(90deg, #2e7d32, #4caf50);">📊 Export Excel</a>
-            <a href="/schimba-parola" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);">🔑 Schimbă Parola</a>
+            <a href="/salon/{{ salon.slug }}/export-excel" class="btn" style="background: linear-gradient(90deg, #2e7d32, #4caf50);">📊 Export Excel</a>
+            <a href="/salon/{{ salon.slug }}/schimba-parola" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);">🔑 Schimbă Parola</a>
             <a href="/logout" class="btn btn-gray">Logout →</a>
         </div>
     </div>
@@ -48,7 +48,7 @@
                     <td style="padding: 15px; font-size: 14px;">{{ p.data }}</td>
                     <td style="padding: 15px; font-size: 14px;">{{ p.ora }}</td>
                     <td style="padding: 15px;">
-                        <a href="/sterge/{{ p.id }}"
+                        <a href="/salon/{{ salon.slug }}/sterge/{{ p.id }}"
                            onclick="return confirm('Ești sigură că vrei să ștergi această programare?')"
                            style="background: #ffe0e0; color: #e53935; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
                             🗑️ Șterge

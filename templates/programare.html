@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
-{% block title %}SalonApp - Programare{% endblock %}
+{% block title %}{{ salon.nume }} - Programare{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h2>📅 {{ _('Make an appointment') }}</h2>
-    <form action="/salveaza" method="POST">
+    <h2>📅 {{ _('Make an appointment') }} - {{ salon.nume }}</h2>
+    <form action="/salon/{{ salon.slug }}/salveaza" method="POST">
 
         <label>{{ _('Full name') }}</label>
         <input type="text" name="nume" required>
@@ -80,7 +80,7 @@
         const dataAleasa = this.value;
         oraSelect.innerHTML = '<option value="">Se încarcă...</option>';
 
-        fetch(`/ore-ocupate?data=${dataAleasa}`)
+        fetch(`/salon/{{ salon.slug }}/ore-ocupate?data=${dataAleasa}`)
             .then(response => response.json())
             .then(data => {
                 oraSelect.innerHTML = '';
@@ -102,7 +102,6 @@
             });
     });
 
-    // Seteaza data minima la azi
     const azi = new Date().toISOString().split('T')[0];
     dataInput.min = azi;
 </script>
