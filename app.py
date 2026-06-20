@@ -6,6 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 import io
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 
@@ -18,7 +19,7 @@ app.secret_key = 'salonapp_secret'
 db = SQLAlchemy(app)
 babel = Babel(app)
 login_manager = LoginManager(app)
-login_manager.login_view = 'login'
+login_manager.login_view = 'superadmin_login'
 
 def get_locale():
     return request.accept_languages.best_match(['ro', 'en'])
@@ -30,7 +31,29 @@ class Salon(db.Model):
     nume = db.Column(db.String(100), nullable=False)
     slug = db.Column(db.String(50), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
+    data_creare = db.Column(db.DateTime, default=datetime.utcnow)
+    status = db.Column(db.String(20), default='trial')  # trial, activ, blocat
     programari = db.relationship('Programare', backref='salon', lazy=True)
+
+    def status_curent(self):
+        if self.status == 'blocat':
+            return 'blocat'
+        if self.status == 'activ':
+            return 'activ'
+        # status == 'trial' - verificam daca a expirat
+        zile_trecute = (datetime.utcnow() - self.data_creare).days
+        if zile_trecute >= 7:
+            return 'expirat'
+        return 'trial'
+
+    def zile_ramase_trial(self):
+        zile_trecute = (datetime.utcnow() - self.data_creare).days
+        ramase = 7 - zile_trecute
+        return max(0, ramase)
+
+    def acces_permis(self):
+        status = self.status_curent()
+        return status in ['trial', 'activ']
 
 class Admin(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -58,6 +81,8 @@ def acasa():
 @app.route('/salon/<slug>')
 def salon_programare(slug):
     salon = Salon.query.filter_by(slug=slug).first_or_404()
+    if not salon.acces_permis():
+        return render_template('blocat.html', salon=salon)
     return render_template('programare.html', salon=salon)
 
 @app.route('/salon/<slug>/ore-ocupate')
@@ -73,6 +98,8 @@ def ore_ocupate(slug):
 @app.route('/salon/<slug>/salveaza', methods=['POST'])
 def salveaza(slug):
     salon = Salon.query.filter_by(slug=slug).first_or_404()
+    if not salon.acces_permis():
+        return render_template('blocat.html', salon=salon)
     programare_noua = Programare(
         nume=request.form['nume'],
         telefon=request.form['telefon'],
@@ -109,8 +136,35 @@ def salon_admin(slug):
     salon = Salon.query.filter_by(slug=slug).first_or_404()
     if current_user.salon_id != salon.id:
         return redirect(url_for('salon_login', slug=slug))
+    if not salon.acces_permis():
+        return render_template('blocat.html', salon=salon)
     programari = Programare.query.filter_by(salon_id=salon.id).order_by(Programare.data).all()
     return render_template('admin.html', programari=programari, salon=salon)
+
+@app.route('/salon/<slug>/programare-noua', methods=['GET', 'POST'])
+@login_required
+def programare_noua(slug):
+    salon = Salon.query.filter_by(slug=slug).first_or_404()
+    if current_user.salon_id != salon.id:
+        return redirect(url_for('salon_login', slug=slug))
+    if not salon.acces_permis():
+        return render_template('blocat.html', salon=salon)
+
+    if request.method == 'POST':
+        programare = Programare(
+            nume=request.form['nume'],
+            telefon=request.form['telefon'],
+            serviciu=request.form['serviciu'],
+            data=request.form['data'],
+            ora=request.form['ora'],
+            salon_id=salon.id
+        )
+        db.session.add(programare)
+        db.session.commit()
+        flash('Programare adăugată cu succes! ✅')
+        return redirect(url_for('salon_admin', slug=slug))
+
+    return render_template('programare_admin.html', salon=salon)
 
 @app.route('/salon/<slug>/sterge/<int:id>')
 @login_required
@@ -219,7 +273,9 @@ def adauga_salon():
     salon_nou = Salon(
         nume=nume,
         slug=slug,
-        password=generate_password_hash(password)
+        password=generate_password_hash(password),
+        data_creare=datetime.utcnow(),
+        status='trial'
     )
     db.session.add(salon_nou)
     db.session.flush()
@@ -232,7 +288,31 @@ def adauga_salon():
     db.session.add(admin_nou)
     db.session.commit()
 
-    flash(f'Salonul {nume} a fost adăugat cu succes! ✅')
+    flash(f'Salonul {nume} a fost adăugat cu succes! ✅ (Trial 7 zile)')
+    return redirect(url_for('superadmin'))
+
+@app.route('/superadmin/activeaza/<int:id>')
+@login_required
+def activeaza_salon(id):
+    if current_user.salon_id is not None:
+        return redirect(url_for('acasa'))
+    salon = db.session.get(Salon, id)
+    if salon:
+        salon.status = 'activ'
+        db.session.commit()
+        flash(f'Salonul {salon.nume} a fost activat! ✅')
+    return redirect(url_for('superadmin'))
+
+@app.route('/superadmin/blocheaza/<int:id>')
+@login_required
+def blocheaza_salon(id):
+    if current_user.salon_id is not None:
+        return redirect(url_for('acasa'))
+    salon = db.session.get(Salon, id)
+    if salon:
+        salon.status = 'blocat'
+        db.session.commit()
+        flash(f'Salonul {salon.nume} a fost blocat! 🔒')
     return redirect(url_for('superadmin'))
 
 @app.route('/superadmin/sterge-salon/<int:id>')
@@ -252,8 +332,13 @@ def sterge_salon(id):
 @app.route('/logout')
 @login_required
 def logout():
+    salon_id = current_user.salon_id
     logout_user()
-    return redirect(url_for('acasa'))
+    if salon_id is not None:
+        salon = db.session.get(Salon, salon_id)
+        if salon:
+            return redirect(url_for('salon_login', slug=salon.slug))
+    return redirect(url_for('superadmin_login'))
 
 with app.app_context():
     db.create_all()

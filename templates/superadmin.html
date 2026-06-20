@@ -34,7 +34,7 @@
                     <input type="password" name="password" placeholder="minim 6 caractere" required>
                 </div>
             </div>
-            <button type="submit" class="btn" style="margin-top: 10px;">➕ Adaugă Salon</button>
+            <button type="submit" class="btn" style="margin-top: 10px;">➕ Adaugă Salon (Trial 7 zile)</button>
         </form>
     </div>
 
@@ -50,13 +50,14 @@
 
     <!-- Lista saloane -->
     {% if saloane %}
-    <h3 style="color: #e91e8c; margin-bottom: 20px;">💅 Saloane Active</h3>
+    <h3 style="color: #e91e8c; margin-bottom: 20px;">💅 Saloane</h3>
+    <div style="overflow-x: auto;">
     <table style="width:100%; border-collapse: collapse;">
         <thead>
             <tr style="background: linear-gradient(90deg, #fce4ec, #fff0f6);">
                 <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Nume</th>
-                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Slug</th>
                 <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Link</th>
+                <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Status</th>
                 <th style="padding: 15px; text-align: left; font-size: 13px; color: #e91e8c;">Acțiuni</th>
             </tr>
         </thead>
@@ -64,23 +65,58 @@
             {% for s in saloane %}
             <tr style="border-bottom: 1px solid #f9f0f4;">
                 <td style="padding: 15px; font-size: 14px; font-weight: 600;">{{ s.nume }}</td>
-                <td style="padding: 15px; font-size: 14px;">{{ s.slug }}</td>
                 <td style="padding: 15px; font-size: 14px;">
                     <a href="/salon/{{ s.slug }}" target="_blank" style="color: #e91e8c;">
                         /salon/{{ s.slug }}
                     </a>
                 </td>
+                <td style="padding: 15px; font-size: 13px;">
+                    {% set status = s.status_curent() %}
+                    {% if status == 'trial' %}
+                        <span style="background: #e3f2fd; color: #1565c0; padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                            🟢 Trial ({{ s.zile_ramase_trial() }} zile)
+                        </span>
+                    {% elif status == 'activ' %}
+                        <span style="background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                            🟢 Activ
+                        </span>
+                    {% elif status == 'blocat' %}
+                        <span style="background: #ffe0e0; color: #e53935; padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                            🔴 Blocat
+                        </span>
+                    {% else %}
+                        <span style="background: #fff3e0; color: #ef6c00; padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                            ⚠️ Expirat
+                        </span>
+                    {% endif %}
+                </td>
                 <td style="padding: 15px;">
-                    <a href="/superadmin/sterge-salon/{{ s.id }}"
-                       onclick="return confirm('Ești sigură că vrei să ștergi acest salon?')"
-                       style="background: #ffe0e0; color: #e53935; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
-                        🗑️ Șterge
-                    </a>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        {% if s.status_curent() != 'activ' %}
+                        <a href="/superadmin/activeaza/{{ s.id }}"
+                           style="background: #e8f5e9; color: #2e7d32; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                            ✅ Activează
+                        </a>
+                        {% endif %}
+                        {% if s.status_curent() != 'blocat' %}
+                        <a href="/superadmin/blocheaza/{{ s.id }}"
+                           onclick="return confirm('Sigur vrei să blochezi acest salon?')"
+                           style="background: #fff3e0; color: #ef6c00; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                            🔒 Blochează
+                        </a>
+                        {% endif %}
+                        <a href="/superadmin/sterge-salon/{{ s.id }}"
+                           onclick="return confirm('Ești sigură că vrei să ștergi acest salon? Se vor șterge toate datele!')"
+                           style="background: #ffe0e0; color: #e53935; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none;">
+                            🗑️ Șterge
+                        </a>
+                    </div>
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+    </div>
     {% else %}
     <div style="text-align: center; padding: 50px;">
         <div style="font-size: 50px; margin-bottom: 15px;">💅</div>

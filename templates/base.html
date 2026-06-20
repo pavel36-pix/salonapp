@@ -2,6 +2,10 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#e91e8c">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SalonApp{% endblock %}</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +30,8 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 15px rgba(233,30,140,0.3);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         nav h1 {
@@ -130,6 +136,88 @@
             margin-bottom: 20px;
             font-size: 14px;
         }
+
+        table {
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav h1 {
+                font-size: 20px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 10px;
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px !important;
+            }
+
+            input, select {
+                font-size: 16px;
+            }
+
+            div[style*="grid-template-columns: repeat(3"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            div[style*="display: flex; gap: 10px"] {
+                flex-direction: column;
+            }
+
+            div[style*="display: grid; grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav h1 {
+                font-size: 18px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -137,8 +225,6 @@
         <h1>💅 Salon<span>App</span></h1>
         <div>
             <a href="/">{{ _('Back home') }}</a>
-            <a href="/programare">{{ _('Make an appointment') }}</a>
-            <a href="/admin">Admin</a>
         </div>
     </nav>
     <div class="container">

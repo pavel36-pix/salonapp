@@ -4,12 +4,13 @@
 
 {% block content %}
 <div class="card" style="margin-bottom: 30px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 10px;">
         <div>
             <h2 style="margin-bottom: 5px;">🗓️ {{ salon.nume }} - {{ _('All appointments') }}</h2>
             <p style="color: #999; font-size: 14px;">{{ programari|length }} programări total</p>
         </div>
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="/salon/{{ salon.slug }}/programare-noua" class="btn">➕ Programare Nouă</a>
             <a href="/salon/{{ salon.slug }}/export-excel" class="btn" style="background: linear-gradient(90deg, #2e7d32, #4caf50);">📊 Export Excel</a>
             <a href="/salon/{{ salon.slug }}/schimba-parola" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);">🔑 Schimbă Parola</a>
             <a href="/logout" class="btn btn-gray">Logout →</a>
