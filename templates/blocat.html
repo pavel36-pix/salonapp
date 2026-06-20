@@ -11,17 +11,17 @@
     <p style="color: #999; font-size: 16px; margin-bottom: 20px;">
         Contul salonului <strong>{{ salon.nume }}</strong> este momentan blocat.
     </p>
-    <p style="color: #999; font-size: 14px;">
-        Pentru reactivare, contactați administratorul aplicației.
-    </p>
     {% else %}
     <p style="color: #999; font-size: 16px; margin-bottom: 20px;">
         Perioada de testare gratuită pentru <strong>{{ salon.nume }}</strong> a expirat.
     </p>
-    <p style="color: #999; font-size: 14px;">
-        Pentru a continua să folosiți SalonApp, contactați administratorul pentru activarea abonamentului.
-    </p>
     {% endif %}
+
+    <div style="background: linear-gradient(90deg, #fff0f6, #fce4ec); border-radius: 15px; padding: 20px; margin: 20px auto; max-width: 350px;">
+        <p style="color: #e91e8c; font-size: 14px; font-weight: 600; margin-bottom: 5px;">💰 CONTINUĂ CU SALONAPP</p>
+        <p style="font-size: 32px; font-weight: 700; color: #333; margin-bottom: 10px;">20€<span style="font-size: 16px; color: #999;">/lună</span></p>
+        <p style="color: #999; font-size: 13px;">Contactați administratorul pentru activare</p>
+    </div>
 
     <a href="/" class="btn" style="margin-top: 20px;">🏠 {{ _('Back home') }}</a>
 </div>
