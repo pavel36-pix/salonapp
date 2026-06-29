@@ -32,7 +32,7 @@ class Salon(db.Model):
     slug = db.Column(db.String(50), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
     data_creare = db.Column(db.DateTime, default=datetime.utcnow)
-    status = db.Column(db.String(20), default='trial')  # trial, activ, blocat
+    status = db.Column(db.String(20), default='trial')
     programari = db.relationship('Programare', backref='salon', lazy=True)
 
     def status_curent(self):
@@ -40,7 +40,6 @@ class Salon(db.Model):
             return 'blocat'
         if self.status == 'activ':
             return 'activ'
-        # status == 'trial' - verificam daca a expirat
         zile_trecute = (datetime.utcnow() - self.data_creare).days
         if zile_trecute >= 7:
             return 'expirat'
@@ -68,7 +67,7 @@ class Programare(db.Model):
     serviciu = db.Column(db.String(100), nullable=False)
     data = db.Column(db.String(50), nullable=False)
     ora = db.Column(db.String(10), nullable=False)
-    salon_id = db.Column(db.Integer, db.ForeignKey('salon.id'), nullable=False)
+    salon_id = db.Column(db.Integer, db.ForeignKey('salon.id'), nullable=True)
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -270,6 +269,16 @@ def adauga_salon():
     username = request.form['username']
     password = request.form['password']
 
+    # Verificare slug duplicat
+    if Salon.query.filter_by(slug=slug).first():
+        flash(f'❌ Slug-ul "{slug}" există deja! Alege un alt slug.')
+        return redirect(url_for('superadmin'))
+
+    # Verificare username duplicat
+    if Admin.query.filter_by(username=username).first():
+        flash(f'❌ Username-ul "{username}" există deja! Alege alt username.')
+        return redirect(url_for('superadmin'))
+
     salon_nou = Salon(
         nume=nume,
         slug=slug,
@@ -288,7 +297,7 @@ def adauga_salon():
     db.session.add(admin_nou)
     db.session.commit()
 
-    flash(f'Salonul {nume} a fost adăugat cu succes! ✅ (Trial 7 zile)')
+    flash(f'✅ Salonul {nume} a fost adăugat cu succes! (Trial 7 zile)')
     return redirect(url_for('superadmin'))
 
 @app.route('/superadmin/activeaza/<int:id>')
@@ -300,7 +309,7 @@ def activeaza_salon(id):
     if salon:
         salon.status = 'activ'
         db.session.commit()
-        flash(f'Salonul {salon.nume} a fost activat! ✅')
+        flash(f'✅ Salonul {salon.nume} a fost activat!')
     return redirect(url_for('superadmin'))
 
 @app.route('/superadmin/blocheaza/<int:id>')
@@ -312,7 +321,7 @@ def blocheaza_salon(id):
     if salon:
         salon.status = 'blocat'
         db.session.commit()
-        flash(f'Salonul {salon.nume} a fost blocat! 🔒')
+        flash(f'🔒 Salonul {salon.nume} a fost blocat!')
     return redirect(url_for('superadmin'))
 
 @app.route('/superadmin/sterge-salon/<int:id>')
@@ -326,7 +335,7 @@ def sterge_salon(id):
         Admin.query.filter_by(salon_id=id).delete()
         db.session.delete(salon)
         db.session.commit()
-        flash('Salonul a fost șters! ✅')
+        flash('✅ Salonul a fost șters!')
     return redirect(url_for('superadmin'))
 
 @app.route('/logout')
