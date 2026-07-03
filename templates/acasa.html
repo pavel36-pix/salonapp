@@ -1,49 +1,156 @@
 {% extends 'base.html' %}
 
-{% block title %}SalonApp - Sistem de Programări{% endblock %}
+{% block title %}SalonApp - {{ _('Online Booking for Beauty Salons') }}{% endblock %}
 
 {% block content %}
-<div class="card" style="text-align: center; margin-bottom: 30px;">
+
+<!-- Hero Section -->
+<div class="card" style="text-align: center; margin-bottom: 30px; padding: 50px 40px;">
     <div style="font-size: 70px; margin-bottom: 20px;">💅</div>
-    <h2 style="font-size: 32px;">{{ _('Welcome to SalonApp') }}</h2>
-    <p style="color: #999; margin-bottom: 10px; font-size: 16px;">
-        Sistemul de programări online pentru saloane de înfrumusețare
-    </p>
-    <p style="color: #bbb; margin-bottom: 20px; font-size: 14px;">
-        Online booking system for beauty salons
+    <h1 style="font-size: 36px; color: #e91e8c; margin-bottom: 15px; font-weight: 700;">
+        {{ _('Stop using a paper appointment book!') }}
+    </h1>
+    <p style="color: #555; font-size: 18px; margin-bottom: 10px; max-width: 600px; margin-left: auto; margin-right: auto;">
+        {{ _('SalonApp lets your clients book appointments online 24/7 — while you focus on what you do best.') }}
     </p>
 
-    <div style="background: linear-gradient(90deg, #fff0f6, #fce4ec); border-radius: 15px; padding: 20px; margin: 20px auto; max-width: 350px;">
-        <p style="color: #e91e8c; font-size: 14px; font-weight: 600; margin-bottom: 5px;">💰 PREȚ DE LANSARE</p>
-        <p style="font-size: 32px; font-weight: 700; color: #333; margin-bottom: 5px;">20€<span style="font-size: 16px; color: #999;">/lună</span></p>
-        <p style="color: #2e7d32; font-size: 13px; font-weight: 600;">🎁 7 zile testare gratuită</p>
+    <div style="background: linear-gradient(90deg, #fff0f6, #fce4ec); border-radius: 15px; padding: 20px; margin: 25px auto; max-width: 350px;">
+        <p style="color: #e91e8c; font-size: 14px; font-weight: 600; margin-bottom: 5px;">💰 {{ _('LAUNCH PRICE') }}</p>
+        <p style="font-size: 36px; font-weight: 700; color: #333; margin-bottom: 5px;">20€<span style="font-size: 16px; color: #999;">/{{ _('month') }}</span></p>
+        <p style="color: #2e7d32; font-size: 14px; font-weight: 600;">🎁 {{ _('7 days FREE trial — no credit card needed') }}</p>
     </div>
 
-    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
         <a href="/salon/demo" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);" target="_blank">
-            👀 Vezi Demo Live
+            👀 {{ _('Live Demo') }}
         </a>
         <a href="https://wa.me/40747018817?text=Bun%C4%83%20ziua!%20Sunt%20interesat%C4%83%20de%20SalonApp" class="btn" style="background: linear-gradient(90deg, #25D366, #128C7E);" target="_blank">
-            📱 Contactează-ne
+            📱 {{ _('Contact us on WhatsApp') }}
         </a>
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px;">
-    <div class="card" style="text-align: center; padding: 25px;">
-        <div style="font-size: 40px; margin-bottom: 10px;">⚡</div>
-        <h3 style="color: #e91e8c; margin-bottom: 8px;">Rapid</h3>
-        <p style="color: #999; font-size: 13px;">Programare în mai puțin de 1 minut</p>
+<!-- Problema / Solutia -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+    <div class="card" style="border-left: 4px solid #e53935;">
+        <h3 style="color: #e53935; margin-bottom: 15px; font-size: 18px;">❌ {{ _('Before SalonApp') }}</h3>
+        <p style="color: #777; font-size: 14px; line-height: 1.8;">
+            📵 {{ _('Phone calls during services') }}<br>
+            📓 {{ _('Paper appointment books') }}<br>
+            😤 {{ _('Double bookings') }}<br>
+            😴 {{ _('Missed calls = lost clients') }}<br>
+            📊 {{ _('No overview of your schedule') }}
+        </p>
     </div>
-    <div class="card" style="text-align: center; padding: 25px;">
-        <div style="font-size: 40px; margin-bottom: 10px;">📅</div>
-        <h3 style="color: #e91e8c; margin-bottom: 8px;">Organizat</h3>
-        <p style="color: #999; font-size: 13px;">Toate programările într-un singur loc</p>
-    </div>
-    <div class="card" style="text-align: center; padding: 25px;">
-        <div style="font-size: 40px; margin-bottom: 10px;">🌍</div>
-        <h3 style="color: #e91e8c; margin-bottom: 8px;">Bilingv</h3>
-        <p style="color: #999; font-size: 13px;">Disponibil în română și engleză</p>
+    <div class="card" style="border-left: 4px solid #2e7d32;">
+        <h3 style="color: #2e7d32; margin-bottom: 15px; font-size: 18px;">✅ {{ _('After SalonApp') }}</h3>
+        <p style="color: #777; font-size: 14px; line-height: 1.8;">
+            📱 {{ _('Clients book themselves online') }}<br>
+            📅 {{ _('Visual calendar always updated') }}<br>
+            ⛔ {{ _('No more double bookings') }}<br>
+            🌙 {{ _('Bookings even while you sleep') }}<br>
+            📊 {{ _('Full overview at a glance') }}
+        </p>
     </div>
 </div>
+
+<!-- Functii -->
+<div class="card" style="margin-bottom: 30px; text-align: center;">
+    <h2 style="margin-bottom: 30px;">⚡ {{ _('Everything you need') }}</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📱</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('Online Booking') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('Clients book from Instagram, Facebook or WhatsApp link') }}</p>
+        </div>
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📅</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('Visual Calendar') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('See all appointments at a glance, by day or week') }}</p>
+        </div>
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">⛔</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('No Double Bookings') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('Taken slots are blocked automatically') }}</p>
+        </div>
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">➕</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('Add Appointments') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('Add bookings yourself when clients call you') }}</p>
+        </div>
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📊</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('Excel Export') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('Download all appointments in Excel for your records') }}</p>
+        </div>
+        <div style="padding: 20px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🌍</div>
+            <h3 style="color: #e91e8c; margin-bottom: 8px; font-size: 15px;">{{ _('Bilingual') }}</h3>
+            <p style="color: #999; font-size: 13px;">{{ _('Available in Romanian and English') }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Pret -->
+<div class="card" style="margin-bottom: 30px; text-align: center;">
+    <h2 style="margin-bottom: 25px;">💰 {{ _('Simple Pricing') }}</h2>
+    <div style="max-width: 400px; margin: 0 auto; border: 2px solid #e91e8c; border-radius: 20px; padding: 30px;">
+        <p style="color: #e91e8c; font-weight: 600; font-size: 14px; margin-bottom: 10px;">{{ _('ALL INCLUSIVE') }}</p>
+        <p style="font-size: 48px; font-weight: 700; color: #333; margin-bottom: 5px;">20€<span style="font-size: 18px; color: #999;">/{{ _('month') }}</span></p>
+        <p style="color: #2e7d32; font-weight: 600; margin-bottom: 20px;">🎁 {{ _('First 7 days completely FREE') }}</p>
+        <div style="text-align: left; margin-bottom: 20px;">
+            <p style="color: #555; font-size: 14px; line-height: 2;">
+                ✅ {{ _('Unlimited appointments') }}<br>
+                ✅ {{ _('Visual calendar') }}<br>
+                ✅ {{ _('Online booking link') }}<br>
+                ✅ {{ _('Excel export') }}<br>
+                ✅ {{ _('Works on any phone') }}<br>
+                ✅ {{ _('No contract — cancel anytime') }}
+            </p>
+        </div>
+        <a href="https://wa.me/40747018817?text=Bun%C4%83%20ziua!%20Vreau%20s%C4%83%20%C3%AEncep%20perioada%20de%20test%20gratuit!" class="btn" style="width: 100%; text-align: center; background: linear-gradient(90deg, #25D366, #128C7E);">
+            📱 {{ _('Start free trial') }}
+        </a>
+    </div>
+</div>
+
+<!-- FAQ -->
+<div class="card" style="margin-bottom: 30px;">
+    <h2 style="margin-bottom: 25px; text-align: center;">❓ {{ _('Frequently Asked Questions') }}</h2>
+
+    <div style="margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px;">
+        <h3 style="color: #e91e8c; font-size: 15px; margin-bottom: 8px;">{{ _('Do I need technical knowledge?') }}</h3>
+        <p style="color: #777; font-size: 14px;">{{ _('Not at all! If you can use Facebook, you can use SalonApp. Setup takes 5 minutes.') }}</p>
+    </div>
+
+    <div style="margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px;">
+        <h3 style="color: #e91e8c; font-size: 15px; margin-bottom: 8px;">{{ _('How do clients book appointments?') }}</h3>
+        <p style="color: #777; font-size: 14px;">{{ _('You get a personal link to share on Instagram, Facebook or WhatsApp. Clients click the link and book in under 1 minute.') }}</p>
+    </div>
+
+    <div style="margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px;">
+        <h3 style="color: #e91e8c; font-size: 15px; margin-bottom: 8px;">{{ _('What happens after the free trial?') }}</h3>
+        <p style="color: #777; font-size: 14px;">{{ _('After 7 days, you can continue for just 20€/month. No automatic charges — you pay only if you want to continue.') }}</p>
+    </div>
+
+    <div>
+        <h3 style="color: #e91e8c; font-size: 15px; margin-bottom: 8px;">{{ _('Can I cancel anytime?') }}</h3>
+        <p style="color: #777; font-size: 14px;">{{ _('Yes! No contracts, no commitments. Cancel whenever you want.') }}</p>
+    </div>
+</div>
+
+<!-- CTA Final -->
+<div class="card" style="text-align: center; margin-bottom: 30px; background: linear-gradient(135deg, #fff0f6, #fce4ec);">
+    <h2 style="margin-bottom: 15px;">🚀 {{ _('Ready to get started?') }}</h2>
+    <p style="color: #777; margin-bottom: 25px; font-size: 16px;">{{ _('Join salons already using SalonApp. 7 days free, no credit card needed.') }}</p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/salon/demo" class="btn" style="background: linear-gradient(90deg, #1565c0, #42a5f5);" target="_blank">
+            👀 {{ _('See Live Demo') }}
+        </a>
+        <a href="https://wa.me/40747018817?text=Bun%C4%83%20ziua!%20Vreau%20s%C4%83%20%C3%AEncep%20perioada%20de%20test%20gratuit!" class="btn" style="background: linear-gradient(90deg, #25D366, #128C7E);" target="_blank">
+            📱 {{ _('Start Free Trial') }}
+        </a>
+    </div>
+</div>
+
 {% endblock %}

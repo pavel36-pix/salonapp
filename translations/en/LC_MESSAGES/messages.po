@@ -124,3 +124,164 @@ msgstr "Eyebrows & Lashes"
 
 msgid "Spa & Body"
 msgstr "Spa & Body"
+msgid "Online Booking for Beauty Salons"
+msgstr "Online Booking for Beauty Salons"
+
+msgid "Stop using a paper appointment book!"
+msgstr "Stop using a paper appointment book!"
+
+msgid "SalonApp lets your clients book appointments online 24/7 — while you focus on what you do best."
+msgstr "SalonApp lets your clients book appointments online 24/7 — while you focus on what you do best."
+
+msgid "LAUNCH PRICE"
+msgstr "LAUNCH PRICE"
+
+msgid "month"
+msgstr "month"
+
+msgid "7 days FREE trial — no credit card needed"
+msgstr "7 days FREE trial — no credit card needed"
+
+msgid "Live Demo"
+msgstr "Live Demo"
+
+msgid "Contact us on WhatsApp"
+msgstr "Contact us on WhatsApp"
+
+msgid "Before SalonApp"
+msgstr "Before SalonApp"
+
+msgid "Phone calls during services"
+msgstr "Phone calls during services"
+
+msgid "Paper appointment books"
+msgstr "Paper appointment books"
+
+msgid "Double bookings"
+msgstr "Double bookings"
+
+msgid "Missed calls = lost clients"
+msgstr "Missed calls = lost clients"
+
+msgid "No overview of your schedule"
+msgstr "No overview of your schedule"
+
+msgid "After SalonApp"
+msgstr "After SalonApp"
+
+msgid "Clients book themselves online"
+msgstr "Clients book themselves online"
+
+msgid "Visual calendar always updated"
+msgstr "Visual calendar always updated"
+
+msgid "No more double bookings"
+msgstr "No more double bookings"
+
+msgid "Bookings even while you sleep"
+msgstr "Bookings even while you sleep"
+
+msgid "Full overview at a glance"
+msgstr "Full overview at a glance"
+
+msgid "Everything you need"
+msgstr "Everything you need"
+
+msgid "Online Booking"
+msgstr "Online Booking"
+
+msgid "Clients book from Instagram, Facebook or WhatsApp link"
+msgstr "Clients book from Instagram, Facebook or WhatsApp link"
+
+msgid "Visual Calendar"
+msgstr "Visual Calendar"
+
+msgid "See all appointments at a glance, by day or week"
+msgstr "See all appointments at a glance, by day or week"
+
+msgid "No Double Bookings"
+msgstr "No Double Bookings"
+
+msgid "Taken slots are blocked automatically"
+msgstr "Taken slots are blocked automatically"
+
+msgid "Add Appointments"
+msgstr "Add Appointments"
+
+msgid "Add bookings yourself when clients call you"
+msgstr "Add bookings yourself when clients call you"
+
+msgid "Excel Export"
+msgstr "Excel Export"
+
+msgid "Download all appointments in Excel for your records"
+msgstr "Download all appointments in Excel for your records"
+
+msgid "Bilingual"
+msgstr "Bilingual"
+
+msgid "Available in Romanian and English"
+msgstr "Available in Romanian and English"
+
+msgid "Simple Pricing"
+msgstr "Simple Pricing"
+
+msgid "ALL INCLUSIVE"
+msgstr "ALL INCLUSIVE"
+
+msgid "First 7 days completely FREE"
+msgstr "First 7 days completely FREE"
+
+msgid "Unlimited appointments"
+msgstr "Unlimited appointments"
+
+msgid "Online booking link"
+msgstr "Online booking link"
+
+msgid "Works on any phone"
+msgstr "Works on any phone"
+
+msgid "No contract — cancel anytime"
+msgstr "No contract — cancel anytime"
+
+msgid "Start free trial"
+msgstr "Start free trial"
+
+msgid "Frequently Asked Questions"
+msgstr "Frequently Asked Questions"
+
+msgid "Do I need technical knowledge?"
+msgstr "Do I need technical knowledge?"
+
+msgid "Not at all! If you can use Facebook, you can use SalonApp. Setup takes 5 minutes."
+msgstr "Not at all! If you can use Facebook, you can use SalonApp. Setup takes 5 minutes."
+
+msgid "How do clients book appointments?"
+msgstr "How do clients book appointments?"
+
+msgid "You get a personal link to share on Instagram, Facebook or WhatsApp. Clients click the link and book in under 1 minute."
+msgstr "You get a personal link to share on Instagram, Facebook or WhatsApp. Clients click the link and book in under 1 minute."
+
+msgid "What happens after the free trial?"
+msgstr "What happens after the free trial?"
+
+msgid "After 7 days, you can continue for just 20€/month. No automatic charges — you pay only if you want to continue."
+msgstr "After 7 days, you can continue for just 20€/month. No automatic charges — you pay only if you want to continue."
+
+msgid "Can I cancel anytime?"
+msgstr "Can I cancel anytime?"
+
+msgid "Yes! No contracts, no commitments. Cancel whenever you want."
+msgstr "Yes! No contracts, no commitments. Cancel whenever you want."
+
+msgid "Ready to get started?"
+msgstr "Ready to get started?"
+
+msgid "Join salons already using SalonApp. 7 days free, no credit card needed."
+msgstr "Join salons already using SalonApp. 7 days free, no credit card needed."
+
+msgid "See Live Demo"
+msgstr "See Live Demo"
+
+msgid "Start Free Trial"
+msgstr "Start Free Trial"

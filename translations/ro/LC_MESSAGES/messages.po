@@ -124,3 +124,164 @@ msgstr "Eyebrows & Lashes"
 
 msgid "Spa & Body"
 msgstr "Spa & Body"
+msgid "Online Booking for Beauty Salons"
+msgstr "Programări Online pentru Saloane de Înfrumusețare"
+
+msgid "Stop using a paper appointment book!"
+msgstr "Renunță la agenda de hârtie!"
+
+msgid "SalonApp lets your clients book appointments online 24/7 — while you focus on what you do best."
+msgstr "SalonApp permite clientelor să se programeze online 24/7 — în timp ce tu te concentrezi pe ce faci mai bine."
+
+msgid "LAUNCH PRICE"
+msgstr "PREȚ DE LANSARE"
+
+msgid "month"
+msgstr "lună"
+
+msgid "7 days FREE trial — no credit card needed"
+msgstr "7 zile GRATUIT — fără card necesar"
+
+msgid "Live Demo"
+msgstr "Demo Live"
+
+msgid "Contact us on WhatsApp"
+msgstr "Contactează-ne pe WhatsApp"
+
+msgid "Before SalonApp"
+msgstr "Înainte de SalonApp"
+
+msgid "Phone calls during services"
+msgstr "Telefoane în mijlocul unui serviciu"
+
+msgid "Paper appointment books"
+msgstr "Agende de hârtie"
+
+msgid "Double bookings"
+msgstr "Programări duble"
+
+msgid "Missed calls = lost clients"
+msgstr "Apeluri pierdute = clienți pierduți"
+
+msgid "No overview of your schedule"
+msgstr "Nicio imagine de ansamblu a programului"
+
+msgid "After SalonApp"
+msgstr "După SalonApp"
+
+msgid "Clients book themselves online"
+msgstr "Clientele se programează singure online"
+
+msgid "Visual calendar always updated"
+msgstr "Calendar vizual mereu actualizat"
+
+msgid "No more double bookings"
+msgstr "Nu mai există programări duble"
+
+msgid "Bookings even while you sleep"
+msgstr "Programări chiar și când dormi"
+
+msgid "Full overview at a glance"
+msgstr "Imagine completă dintr-o privire"
+
+msgid "Everything you need"
+msgstr "Tot ce ai nevoie"
+
+msgid "Online Booking"
+msgstr "Programări Online"
+
+msgid "Clients book from Instagram, Facebook or WhatsApp link"
+msgstr "Clientele se programează din linkul de Instagram, Facebook sau WhatsApp"
+
+msgid "Visual Calendar"
+msgstr "Calendar Vizual"
+
+msgid "See all appointments at a glance, by day or week"
+msgstr "Vezi toate programările dintr-o privire, pe zile sau săptămâni"
+
+msgid "No Double Bookings"
+msgstr "Fără Programări Duble"
+
+msgid "Taken slots are blocked automatically"
+msgstr "Orele ocupate se blochează automat"
+
+msgid "Add Appointments"
+msgstr "Adaugă Programări"
+
+msgid "Add bookings yourself when clients call you"
+msgstr "Adaugă programări tu când te sună clientele"
+
+msgid "Excel Export"
+msgstr "Export Excel"
+
+msgid "Download all appointments in Excel for your records"
+msgstr "Descarcă toate programările în Excel pentru evidență"
+
+msgid "Bilingual"
+msgstr "Bilingv"
+
+msgid "Available in Romanian and English"
+msgstr "Disponibil în română și engleză"
+
+msgid "Simple Pricing"
+msgstr "Prețuri Simple"
+
+msgid "ALL INCLUSIVE"
+msgstr "TOT INCLUS"
+
+msgid "First 7 days completely FREE"
+msgstr "Primele 7 zile complet GRATUIT"
+
+msgid "Unlimited appointments"
+msgstr "Programări nelimitate"
+
+msgid "Online booking link"
+msgstr "Link de programare online"
+
+msgid "Works on any phone"
+msgstr "Funcționează pe orice telefon"
+
+msgid "No contract — cancel anytime"
+msgstr "Fără contract — anulează oricând"
+
+msgid "Start free trial"
+msgstr "Începe perioada gratuită"
+
+msgid "Frequently Asked Questions"
+msgstr "Întrebări Frecvente"
+
+msgid "Do I need technical knowledge?"
+msgstr "Am nevoie de cunoștințe tehnice?"
+
+msgid "Not at all! If you can use Facebook, you can use SalonApp. Setup takes 5 minutes."
+msgstr "Deloc! Dacă poți folosi Facebook, poți folosi SalonApp. Configurarea durează 5 minute."
+
+msgid "How do clients book appointments?"
+msgstr "Cum se programează clientele?"
+
+msgid "You get a personal link to share on Instagram, Facebook or WhatsApp. Clients click the link and book in under 1 minute."
+msgstr "Primești un link personal pe care îl distribui pe Instagram, Facebook sau WhatsApp. Clientele dau click și se programează în mai puțin de 1 minut."
+
+msgid "What happens after the free trial?"
+msgstr "Ce se întâmplă după perioada gratuită?"
+
+msgid "After 7 days, you can continue for just 20€/month. No automatic charges — you pay only if you want to continue."
+msgstr "După 7 zile, poți continua cu doar 20€/lună. Fără taxe automate — plătești doar dacă vrei să continui."
+
+msgid "Can I cancel anytime?"
+msgstr "Pot anula oricând?"
+
+msgid "Yes! No contracts, no commitments. Cancel whenever you want."
+msgstr "Da! Fără contracte, fără obligații. Anulează oricând vrei."
+
+msgid "Ready to get started?"
+msgstr "Gata să începi?"
+
+msgid "Join salons already using SalonApp. 7 days free, no credit card needed."
+msgstr "Alătură-te saloanelor care folosesc deja SalonApp. 7 zile gratuit, fără card."
+
+msgid "See Live Demo"
+msgstr "Vezi Demo Live"
+
+msgid "Start Free Trial"
+msgstr "Începe Gratuit"
